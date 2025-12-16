@@ -1,0 +1,7 @@
+mkdocs
+mkdocs-pdf-export-plugin
+mkdocs-redirects
+mkdocs-print-site-plugin
+mkdocs-section-index
+mkdocs-versioning
+pymdown-extensions

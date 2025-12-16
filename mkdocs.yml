@@ -1,0 +1,18 @@
+site_name: combo
+site_description: data dashboard
+
+theme:
+  name: material
+
+plugins:
+  - search
+  - pdf-export
+  - redirects
+  - section-index
+  - mkdocs-versioning:
+      version: "1.0.0"
+  - print-site
+
+markdown_extensions:
+  - pymdownx.highlight
+  - pymdownx.superfences

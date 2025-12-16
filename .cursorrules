@@ -1,0 +1,14 @@
+# Cursor Rules for combo-docs workspace
+
+## Execution Policy
+- NEVER execute commands automatically without explicit user approval
+- ALWAYS ask the user before running any terminal commands
+- ALWAYS ask the user before making file changes that could affect the project
+- ALWAYS ask the user before installing dependencies or modifying package files
+- Confirm with the user before proceeding with any potentially destructive operations
+
+## General Behavior
+- Be cautious and conservative with all actions
+- When in doubt, ask the user first
+- Provide explanations for what you plan to do before doing it
+
