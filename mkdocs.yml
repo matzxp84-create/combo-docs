@@ -3,16 +3,34 @@ site_description: data dashboard
 
 theme:
   name: material
-
+  palette:
+    - scheme: slate
+      primary: blue
+      accent: blue
+      toggle:
+        icon: material/brightness-7
+        name: Switch to light mode
+    - scheme: default
+      primary: blue
+      accent: blue
+      toggle:
+        icon: material/brightness-4
+        name: Switch to dark mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.annotate
+    - content.code.copy
 plugins:
   - search
   - pdf-export
   - redirects
   - section-index
-  - mkdocs-versioning:
-      version: "1.0.0"
   - mermaid2
-  - print-site
 
 nav:
   - Home: index.md
