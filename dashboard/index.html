@@ -1,0 +1,1722 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="data dashboard">
+      
+      
+      
+      
+        <link rel="prev" href="../api-integration/">
+      
+      
+        <link rel="next" href="../docker/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>Dashboard - combo</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#dashboard-panel-uzytkownika" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="combo" class="md-header__button md-logo" aria-label="combo" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            combo
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Dashboard
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../introduction/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Wprowadzenie
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../guide/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Przewodnik
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architektura
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../api-integration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Integracja API
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Dashboard
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../docker/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Docker
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="combo" class="md-nav__button md-logo" aria-label="combo" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    combo
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wprowadzenie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Przewodnik
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architektura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integracja API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dashboard
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#przeglad-dashboardu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Przegląd dashboardu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dostep-do-dashboardu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dostęp do dashboardu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gowne-sekcje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Główne sekcje
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Główne sekcje">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#przeglad-sprzedazy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📊 Przegląd sprzedaży
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wykresy-sprzedazy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📈 Wykresy sprzedaży
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📈 Wykresy sprzedaży">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wykres-liniowy-trendy-czasowe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wykres liniowy - Trendy czasowe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wykres-koowy-podzia-kategorii" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wykres kołowy - Podział kategorii
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wykres-supkowy-porownanie-sklepow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wykres słupkowy - Porównanie sklepów
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabela-transakcji" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📋 Tabela transakcji
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#filtry-i-wyszukiwanie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔍 Filtry i wyszukiwanie
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔍 Filtry i wyszukiwanie">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#filtry-daty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtry daty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#filtry-sklepu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtry sklepu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wyszukiwanie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wyszukiwanie
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#eksport-danych" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eksport danych
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Eksport danych">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#eksport-do-pdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eksport do PDF
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eksport-do-excel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eksport do Excel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eksport-do-csv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eksport do CSV
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#widoki-dashboardu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Widoki dashboardu
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Widoki dashboardu">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#widok-domyslny" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Widok domyślny
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#widok-kompaktowy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Widok kompaktowy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#widok-penoekranowy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Widok pełnoekranowy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aktualizacje-w-czasie-rzeczywistym" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aktualizacje w czasie rzeczywistym
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#responsywnosc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Responsywność
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Responsywność">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#breakpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Breakpoints
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#personalizacja" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Personalizacja
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Personalizacja">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ukad-dashboardu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Układ dashboardu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kolory-i-motywy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kolory i motywy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zapisywanie-widokow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zapisywanie widoków
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#powiadomienia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Powiadomienia
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#skroty-klawiszowe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skróty klawiszowe
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nastepne-kroki" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Następne kroki
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#przeglad-dashboardu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Przegląd dashboardu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dostep-do-dashboardu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dostęp do dashboardu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gowne-sekcje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Główne sekcje
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Główne sekcje">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#przeglad-sprzedazy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📊 Przegląd sprzedaży
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wykresy-sprzedazy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📈 Wykresy sprzedaży
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📈 Wykresy sprzedaży">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wykres-liniowy-trendy-czasowe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wykres liniowy - Trendy czasowe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wykres-koowy-podzia-kategorii" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wykres kołowy - Podział kategorii
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wykres-supkowy-porownanie-sklepow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wykres słupkowy - Porównanie sklepów
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabela-transakcji" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📋 Tabela transakcji
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#filtry-i-wyszukiwanie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔍 Filtry i wyszukiwanie
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔍 Filtry i wyszukiwanie">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#filtry-daty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtry daty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#filtry-sklepu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtry sklepu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wyszukiwanie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wyszukiwanie
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#eksport-danych" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eksport danych
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Eksport danych">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#eksport-do-pdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eksport do PDF
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eksport-do-excel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eksport do Excel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eksport-do-csv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eksport do CSV
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#widoki-dashboardu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Widoki dashboardu
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Widoki dashboardu">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#widok-domyslny" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Widok domyślny
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#widok-kompaktowy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Widok kompaktowy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#widok-penoekranowy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Widok pełnoekranowy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aktualizacje-w-czasie-rzeczywistym" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aktualizacje w czasie rzeczywistym
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#responsywnosc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Responsywność
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Responsywność">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#breakpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Breakpoints
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#personalizacja" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Personalizacja
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Personalizacja">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ukad-dashboardu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Układ dashboardu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kolory-i-motywy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kolory i motywy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zapisywanie-widokow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zapisywanie widoków
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#powiadomienia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Powiadomienia
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#skroty-klawiszowe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skróty klawiszowe
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nastepne-kroki" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Następne kroki
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset"><a class="md-content__button md-icon" download href="dashboard.pdf" title="PDF Export"><svg style="height: 1.2rem; width: 1.2rem;" viewBox="0 0 384 512" xmlns="http://www.w3.org/2000/svg"><path d="M224 136V0H24C10.7 0 0 10.7 0 24v464c0 13.3 10.7 24 24 24h336c13.3 0 24-10.7 24-24V160H248c-13.2 0-24-10.8-24-24zm76.45 211.36l-96.42 95.7c-6.65 6.61-17.39 6.61-24.04 0l-96.42-95.7C73.42 337.29 80.54 320 94.82 320H160v-80c0-8.84 7.16-16 16-16h32c8.84 0 16 7.16 16 16v80h65.18c14.28 0 21.4 17.29 11.27 27.36zM377 105L279.1 7c-4.5-4.5-10.6-7-17-7H256v128h128v-6.1c0-6.3-2.5-12.4-7-16.9z"></path></svg></a>
+                
+                  
+
+
+
+<h1 id="dashboard-panel-uzytkownika">Dashboard - Panel użytkownika<a class="headerlink" href="#dashboard-panel-uzytkownika" title="Permanent link">&para;</a></h1>
+<h2 id="przeglad-dashboardu">Przegląd dashboardu<a class="headerlink" href="#przeglad-dashboardu" title="Permanent link">&para;</a></h2>
+<p>Dashboard combo to interaktywny panel, który prezentuje dane sprzedażowe z systemu GOpos 
+w formie wykresów, tabel i statystyk. Dostępny jest przez przeglądarkę internetową na porcie <code>8080</code>.</p>
+<h2 id="dostep-do-dashboardu">Dostęp do dashboardu<a class="headerlink" href="#dostep-do-dashboardu" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Uruchom aplikację: <code>docker-compose up -d</code></li>
+<li>Otwórz przeglądarkę: <code>http://localhost:8080</code></li>
+<li>Zaloguj się używając swoich danych</li>
+</ol>
+<h2 id="gowne-sekcje">Główne sekcje<a class="headerlink" href="#gowne-sekcje" title="Permanent link">&para;</a></h2>
+<h3 id="przeglad-sprzedazy">📊 Przegląd sprzedaży<a class="headerlink" href="#przeglad-sprzedazy" title="Permanent link">&para;</a></h3>
+<p>Główny widok dashboardu pokazuje kluczowe metryki:</p>
+<ul>
+<li><strong>Dzienna sprzedaż</strong> - Całkowita wartość sprzedaży dzisiaj</li>
+<li><strong>Miesięczna sprzedaż</strong> - Suma sprzedaży w bieżącym miesiącu</li>
+<li><strong>Liczba transakcji</strong> - Ilość zrealizowanych transakcji</li>
+<li><strong>Średnia wartość transakcji</strong> - Średnia wartość pojedynczej transakcji</li>
+</ul>
+<h3 id="wykresy-sprzedazy">📈 Wykresy sprzedaży<a class="headerlink" href="#wykresy-sprzedazy" title="Permanent link">&para;</a></h3>
+<h4 id="wykres-liniowy-trendy-czasowe">Wykres liniowy - Trendy czasowe<a class="headerlink" href="#wykres-liniowy-trendy-czasowe" title="Permanent link">&para;</a></h4>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">// Przykład danych dla wykresu</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="p">{</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nx">labels</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s1">&#39;Pon&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Wt&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Śr&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Czw&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Pt&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Sob&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Nie&#39;</span><span class="p">],</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="nx">datasets</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;Sprzedaż (PLN)&#39;</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="nx">data</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mf">1250</span><span class="p">,</span><span class="w"> </span><span class="mf">1890</span><span class="p">,</span><span class="w"> </span><span class="mf">2100</span><span class="p">,</span><span class="w"> </span><span class="mf">1750</span><span class="p">,</span><span class="w"> </span><span class="mf">2300</span><span class="p">,</span><span class="w"> </span><span class="mf">1950</span><span class="p">,</span><span class="w"> </span><span class="mf">1650</span><span class="p">],</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="nx">borderColor</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;rgb(75, 192, 192)&#39;</span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="nx">tension</span><span class="o">:</span><span class="w"> </span><span class="mf">0.1</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">  </span><span class="p">}]</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">}</span>
+</span></code></pre></div>
+<h4 id="wykres-koowy-podzia-kategorii">Wykres kołowy - Podział kategorii<a class="headerlink" href="#wykres-koowy-podzia-kategorii" title="Permanent link">&para;</a></h4>
+<p>Pokazuje rozkład sprzedaży według kategorii produktów.</p>
+<h4 id="wykres-supkowy-porownanie-sklepow">Wykres słupkowy - Porównanie sklepów<a class="headerlink" href="#wykres-supkowy-porownanie-sklepow" title="Permanent link">&para;</a></h4>
+<p>Porównuje wyniki sprzedaży między różnymi sklepami.</p>
+<h3 id="tabela-transakcji">📋 Tabela transakcji<a class="headerlink" href="#tabela-transakcji" title="Permanent link">&para;</a></h3>
+<p>Interaktywna tabela z wszystkimi transakcjami:</p>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Sklep</th>
+<th>Wartość</th>
+<th>Produkty</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2024-01-15 10:30</td>
+<td>Sklep Główny</td>
+<td>1,250.50 PLN</td>
+<td>5</td>
+<td>✅ Zakończona</td>
+</tr>
+<tr>
+<td>2024-01-15 11:15</td>
+<td>Sklep 2</td>
+<td>890.25 PLN</td>
+<td>3</td>
+<td>✅ Zakończona</td>
+</tr>
+<tr>
+<td>2024-01-15 12:00</td>
+<td>Sklep Główny</td>
+<td>2,100.00 PLN</td>
+<td>8</td>
+<td>✅ Zakończona</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Funkcje tabeli:</strong>
+- ✅ Sortowanie po kolumnach
+- ✅ Filtrowanie po dacie, sklepie, wartości
+- ✅ Eksport do CSV/Excel
+- ✅ Paginacja</p>
+<h3 id="filtry-i-wyszukiwanie">🔍 Filtry i wyszukiwanie<a class="headerlink" href="#filtry-i-wyszukiwanie" title="Permanent link">&para;</a></h3>
+<h4 id="filtry-daty">Filtry daty<a class="headerlink" href="#filtry-daty" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Dzisiaj</strong> - Dane z dzisiejszego dnia</li>
+<li><strong>Wczoraj</strong> - Dane z wczoraj</li>
+<li><strong>Ostatnie 7 dni</strong> - Dane z ostatniego tygodnia</li>
+<li><strong>Ostatnie 30 dni</strong> - Dane z ostatniego miesiąca</li>
+<li><strong>Niestandardowy zakres</strong> - Wybierz własny zakres dat</li>
+</ul>
+<h4 id="filtry-sklepu">Filtry sklepu<a class="headerlink" href="#filtry-sklepu" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Wybór konkretnego sklepu</li>
+<li>Wszystkie sklepy (domyślnie)</li>
+<li>Grupowanie po regionach</li>
+</ul>
+<h4 id="wyszukiwanie">Wyszukiwanie<a class="headerlink" href="#wyszukiwanie" title="Permanent link">&para;</a></h4>
+<p>Wyszukiwanie w transakcjach po:
+- Numerze transakcji
+- Nazwie produktu
+- Kliencie</p>
+<h2 id="eksport-danych">Eksport danych<a class="headerlink" href="#eksport-danych" title="Permanent link">&para;</a></h2>
+<h3 id="eksport-do-pdf">Eksport do PDF<a class="headerlink" href="#eksport-do-pdf" title="Permanent link">&para;</a></h3>
+<p>Kliknij przycisk <strong>"Eksportuj PDF"</strong> aby wygenerować raport:</p>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1">// Przykład funkcji eksportu</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kd">function</span><span class="w"> </span><span class="nx">exportToPDF</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">reportData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="nx">dateRange</span><span class="o">:</span><span class="w"> </span><span class="nx">selectedDateRange</span><span class="p">,</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="nx">stores</span><span class="o">:</span><span class="w"> </span><span class="nx">selectedStores</span><span class="p">,</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="nx">sales</span><span class="o">:</span><span class="w"> </span><span class="nx">filteredSalesData</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">  </span><span class="p">};</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">  </span><span class="nx">generatePDFReport</span><span class="p">(</span><span class="nx">reportData</span><span class="p">);</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="p">}</span>
+</span></code></pre></div>
+<h3 id="eksport-do-excel">Eksport do Excel<a class="headerlink" href="#eksport-do-excel" title="Permanent link">&para;</a></h3>
+<p>Eksportuj dane do pliku Excel (.xlsx):</p>
+<ul>
+<li>Wszystkie transakcje z wybranego zakresu</li>
+<li>Wykresy jako obrazy</li>
+<li>Podsumowania i statystyki</li>
+</ul>
+<h3 id="eksport-do-csv">Eksport do CSV<a class="headerlink" href="#eksport-do-csv" title="Permanent link">&para;</a></h3>
+<p>Szybki eksport danych do CSV dla dalszej analizy w Excel lub innych narzędziach.</p>
+<h2 id="widoki-dashboardu">Widoki dashboardu<a class="headerlink" href="#widoki-dashboardu" title="Permanent link">&para;</a></h2>
+<h3 id="widok-domyslny">Widok domyślny<a class="headerlink" href="#widok-domyslny" title="Permanent link">&para;</a></h3>
+<p>Standardowy widok z wszystkimi sekcjami:
+- Metryki na górze
+- Wykresy w środku
+- Tabela transakcji na dole</p>
+<h3 id="widok-kompaktowy">Widok kompaktowy<a class="headerlink" href="#widok-kompaktowy" title="Permanent link">&para;</a></h3>
+<p>Uproszczony widok dla mniejszych ekranów:
+- Tylko kluczowe metryki
+- Jeden główny wykres
+- Uproszczona tabela</p>
+<h3 id="widok-penoekranowy">Widok pełnoekranowy<a class="headerlink" href="#widok-penoekranowy" title="Permanent link">&para;</a></h3>
+<p>Pełnoekranowy widok wykresów dla prezentacji:
+- Większe wykresy
+- Ukryte menu nawigacyjne
+- Tryb prezentacji</p>
+<h2 id="aktualizacje-w-czasie-rzeczywistym">Aktualizacje w czasie rzeczywistym<a class="headerlink" href="#aktualizacje-w-czasie-rzeczywistym" title="Permanent link">&para;</a></h2>
+<p>Dashboard automatycznie odświeża dane:</p>
+<ul>
+<li><strong>Auto-refresh</strong> - Co 30 sekund (domyślnie)</li>
+<li><strong>Manual refresh</strong> - Przycisk odświeżania</li>
+<li><strong>WebSocket</strong> - Aktualizacje w czasie rzeczywistym (opcjonalnie)</li>
+</ul>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1">// Auto-refresh implementation</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nx">setInterval</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nx">fetchSalesData</span><span class="p">()</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="p">.</span><span class="nx">then</span><span class="p">(</span><span class="nx">data</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">updateDashboard</span><span class="p">(</span><span class="nx">data</span><span class="p">))</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="p">.</span><span class="k">catch</span><span class="p">(</span><span class="nx">error</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Error refreshing:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">));</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="p">},</span><span class="w"> </span><span class="mf">30000</span><span class="p">);</span><span class="w"> </span><span class="c1">// 30 seconds</span>
+</span></code></pre></div>
+<h2 id="responsywnosc">Responsywność<a class="headerlink" href="#responsywnosc" title="Permanent link">&para;</a></h2>
+<p>Dashboard jest w pełni responsywny i działa na:</p>
+<ul>
+<li>💻 <strong>Desktop</strong> - Pełna funkcjonalność</li>
+<li>📱 <strong>Tablet</strong> - Zoptymalizowany układ</li>
+<li>📱 <strong>Mobile</strong> - Uproszczony widok</li>
+</ul>
+<h3 id="breakpoints">Breakpoints<a class="headerlink" href="#breakpoints" title="Permanent link">&para;</a></h3>
+<div class="language-css highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c">/* Mobile */</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="p">@</span><span class="k">media</span><span class="w"> </span><span class="o">(</span><span class="nt">max-width</span><span class="o">:</span><span class="w"> </span><span class="nt">768px</span><span class="o">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="p">.</span><span class="nc">dashboard-grid</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="k">grid-template-columns</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="n">fr</span><span class="p">;</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="p">}</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="c">/* Tablet */</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="p">@</span><span class="k">media</span><span class="w"> </span><span class="o">(</span><span class="nt">min-width</span><span class="o">:</span><span class="w"> </span><span class="nt">769px</span><span class="o">)</span><span class="w"> </span><span class="nt">and</span><span class="w"> </span><span class="o">(</span><span class="nt">max-width</span><span class="o">:</span><span class="w"> </span><span class="nt">1024px</span><span class="o">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">  </span><span class="p">.</span><span class="nc">dashboard-grid</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">    </span><span class="k">grid-template-columns</span><span class="p">:</span><span class="w"> </span><span class="nf">repeat</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="n">fr</span><span class="p">);</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="p">}</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="c">/* Desktop */</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="p">@</span><span class="k">media</span><span class="w"> </span><span class="o">(</span><span class="nt">min-width</span><span class="o">:</span><span class="w"> </span><span class="nt">1025px</span><span class="o">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="w">  </span><span class="p">.</span><span class="nc">dashboard-grid</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="w">    </span><span class="k">grid-template-columns</span><span class="p">:</span><span class="w"> </span><span class="nf">repeat</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="n">fr</span><span class="p">);</span>
+</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="p">}</span>
+</span></code></pre></div>
+<h2 id="personalizacja">Personalizacja<a class="headerlink" href="#personalizacja" title="Permanent link">&para;</a></h2>
+<h3 id="ukad-dashboardu">Układ dashboardu<a class="headerlink" href="#ukad-dashboardu" title="Permanent link">&para;</a></h3>
+<p>Użytkownicy mogą dostosować układ:
+- Przeciąganie i upuszczanie sekcji
+- Ukrywanie/pokazywanie sekcji
+- Zmiana rozmiaru wykresów</p>
+<h3 id="kolory-i-motywy">Kolory i motywy<a class="headerlink" href="#kolory-i-motywy" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Jasny motyw</strong> - Domyślny</li>
+<li><strong>Ciemny motyw</strong> - Dla pracy wieczorami</li>
+<li><strong>Niestandardowe kolory</strong> - Dostosuj kolory wykresów</li>
+</ul>
+<h3 id="zapisywanie-widokow">Zapisywanie widoków<a class="headerlink" href="#zapisywanie-widokow" title="Permanent link">&para;</a></h3>
+<p>Zapisz ulubione widoki i filtry:
+- "Raport dzienny"
+- "Analiza miesięczna"
+- "Porównanie sklepów"</p>
+<h2 id="powiadomienia">Powiadomienia<a class="headerlink" href="#powiadomienia" title="Permanent link">&para;</a></h2>
+<p>Dashboard może wyświetlać powiadomienia o:</p>
+<ul>
+<li>⚠️ <strong>Nowych transakcjach</strong> - Gdy pojawi się nowa transakcja</li>
+<li>📊 <strong>Progach sprzedaży</strong> - Gdy osiągnięto cel sprzedażowy</li>
+<li>🔔 <strong>Błędach synchronizacji</strong> - Gdy wystąpi problem z API</li>
+</ul>
+<h2 id="skroty-klawiszowe">Skróty klawiszowe<a class="headerlink" href="#skroty-klawiszowe" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Skrót</th>
+<th>Akcja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ctrl + R</code></td>
+<td>Odśwież dane</td>
+</tr>
+<tr>
+<td><code>Ctrl + E</code></td>
+<td>Eksportuj PDF</td>
+</tr>
+<tr>
+<td><code>Ctrl + F</code></td>
+<td>Otwórz wyszukiwanie</td>
+</tr>
+<tr>
+<td><code>Esc</code></td>
+<td>Zamknij menu/filtry</td>
+</tr>
+<tr>
+<td><code>←</code> / <code>→</code></td>
+<td>Nawigacja między wykresami</td>
+</tr>
+</tbody>
+</table>
+<h2 id="nastepne-kroki">Następne kroki<a class="headerlink" href="#nastepne-kroki" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../guide/">Przewodnik</a> - Instalacja i konfiguracja</li>
+<li><a href="../api-integration/">API Integration</a> - Szczegóły integracji z GOpos</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.annotate", "content.code.copy"], "search": "../assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+    
+  </body>
+</html>
